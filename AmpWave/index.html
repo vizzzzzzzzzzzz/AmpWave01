@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TECH QUEST | The Unknown Awaits</title>
+    
+    <!-- Google Fonts: Orbitron (Title), Rajdhani (Tech), Cinzel (Mystery) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom Config for Tailwind Colors -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: { 
+                            950: '#050505', 
+                            900: '#0a0a0c', 
+                            800: '#121214' 
+                        },
+                        // Updated with the specific warm light color requested
+                        warm: {
+                            light: '#ffbd59', // The user's requested color
+                            glow: '#ffbd59',
+                            dim: '#b3802e'
+                        },
+                        // Accent color for mystery/danger
+                        red: {
+                            500: '#ef4444',
+                            600: '#dc2626'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Rajdhani', 'sans-serif'],
+                        display: ['Orbitron', 'sans-serif'],
+                        serif: ['Cinzel', 'serif'],
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'fog-flow': 'fogFlow 20s linear infinite',
+                        'glitch': 'glitch 2s infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'neon-pulse': 'neonPulse 3s ease-in-out infinite alternate',
+                    },
+                    keyframes: {
+                        fogFlow: {
+                            '0%': { backgroundPosition: '0% 50%' },
+                            '50%': { backgroundPosition: '100% 50%' },
+                            '100%': { backgroundPosition: '0% 50%' },
+                        },
+                        glitch: {
+                            '0%': { textShadow: '2px 2px 0px #ffbd59, -2px -2px 0px #ef4444' },
+                            '25%': { textShadow: '-2px 2px 0px #ffbd59, 2px -2px 0px #ef4444' },
+                            '50%': { textShadow: '2px -2px 0px #ffbd59, -2px 2px 0px #ef4444', opacity: '0.9' },
+                            '75%': { textShadow: '-2px -2px 0px #ffbd59, 2px 2px 0px #ef4444' },
+                            '100%': { textShadow: '2px 2px 0px #ffbd59, -2px -2px 0px #ef4444' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        neonPulse: {
+                            '0%': { boxShadow: '0 0 5px #ffbd59, 0 0 10px #ffbd59, inset 0 0 5px #ffbd59' },
+                            '100%': { boxShadow: '0 0 20px #ffbd59, 0 0 40px #ffbd59, inset 0 0 10px #ffbd59' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Mysterious Dark Background with Fog Effect */
+        body {
+            background-color: #050505;
+            background: linear-gradient(rgba(5, 5, 10, 0.6), rgba(0, 0, 0, 0.9)), 
+                        url('https://images.unsplash.com/photo-1535868463750-c78d9543614f?q=80&w=2076&auto=format&fit=crop') no-repeat center center fixed; 
+            background-size: cover;
+            color: #d4d4d8;
+            overflow-x: hidden;
+        }
+
+        .fog-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 200%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 50%, rgba(255, 189, 89, 0.08), transparent 60%),
+                        radial-gradient(circle at 80% 20%, rgba(255, 189, 89, 0.05), transparent 50%);
+            z-index: -1;
+            animation: fogFlow 15s ease infinite alternate;
+            pointer-events: none;
+        }
+        
+        .glass-card {
+            background: rgba(10, 10, 12, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 189, 89, 0.2);
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+        }
+
+        .text-glow {
+            color: #ffbd59;
+            text-shadow: 0 0 15px rgba(255, 189, 89, 0.8), 0 0 30px rgba(255, 189, 89, 0.4);
+        }
+        
+        .border-glow {
+            box-shadow: 0 0 15px rgba(255, 189, 89, 0.3), inset 0 0 20px rgba(0,0,0,0.8);
+        }
+    </style>
+</head>
+<body class="antialiased relative">
+
+    <div class="fog-overlay"></div>
+
+    <!-- Header & Branding -->
+    <header class="w-full max-w-6xl mx-auto p-6 text-center relative z-10">
+        <div class="mb-12 border-b border-warm-light/20 pb-8">
+            <h2 class="text-[10px] md:text-xs font-serif text-warm-light/70 tracking-[0.4em] uppercase">Children's Education Society (Regd.)</h2>
+            <h1 class="text-lg md:text-2xl font-display font-bold text-gray-300 mt-2 tracking-widest opacity-90 text-glow">THE OXFORD COLLEGE OF ENGINEERING</h1>
+            <p class="text-xs font-medium text-warm-light/80 mt-1 uppercase tracking-[0.2em] font-serif">Department of Electronics & Communication</p>
+        </div>
+
+        <div class="mb-6 opacity-0 animate-[fadeIn_2s_ease-in_forwards]">
+             <span class="inline-block px-4 py-1 text-xs font-serif text-warm-light tracking-[0.3em] uppercase border-b border-warm-light/30">
+                Lakshya Student Club Summons You
+             </span>
+        </div>
+
+        <div class="my-10 relative">
+            <h1 class="text-6xl md:text-9xl font-display font-black uppercase tracking-widest leading-none text-white relative z-10 animate-glitch opacity-90">
+                TECH<br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-b from-[#ffbd59] to-[#b3802e]" style="text-shadow: 0 0 20px rgba(255, 189, 89, 0.6);">QUEST</span>
+            </h1>
+            <p class="mt-8 text-md md:text-xl font-serif text-[#ffbd59] italic tracking-widest opacity-80 text-glow">
+                "Amplify Your Logic. Rectify The Path."
+            </p>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 text-[10px] uppercase tracking-widest text-gray-500 mb-16 max-w-5xl mx-auto opacity-70 hover:opacity-100 transition-opacity duration-500">
+            <div class="p-3 glass-card rounded border-t border-warm-light/50">
+                <span class="block font-bold text-gray-300 mb-1">Chief Patron</span>
+                <span>Dr. S.N.V.L. Narasimha Raju</span>
+            </div>
+            <div class="p-3 glass-card rounded border-t border-warm-light/50">
+                <span class="block font-bold text-gray-300 mb-1">Patron</span>
+                <span>Dr. Rakesh S.G.</span>
+            </div>
+            <div class="p-3 glass-card rounded border-t border-warm-light/50">
+                <span class="block font-bold text-gray-300 mb-1">Convener</span>
+                <span>Dr. Manju Devi</span>
+            </div>
+            <div class="p-3 glass-card rounded border-t border-warm-light/50">
+                <span class="block font-bold text-gray-300 mb-1">Faculty</span>
+                <span>Delna V, Swati R, Elvis V</span>
+            </div>
+            <div class="p-3 glass-card rounded border-t border-warm-light/50">
+                <span class="block font-bold text-gray-300 mb-1">Students</span>
+                <span>Punya, Varshitha, Sowmya, Monika</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Countdown Timer -->
+    <section class="max-w-4xl mx-auto px-4 mb-20 relative z-10">
+        <div class="glass-card rounded-3xl p-8 text-center border-glow relative overflow-hidden animate-neon-pulse">
+            <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-[#ffbd59] to-transparent opacity-50"></div>
+            <p class="text-[#ffbd59] font-serif text-xs uppercase tracking-[0.5em] mb-6 animate-pulse">Initialization Sequence</p>
+            <div id="countdown-container" class="grid grid-cols-4 gap-4 md:gap-8 max-w-2xl mx-auto">
+                <div class="bg-black/40 rounded p-2 md:p-4 backdrop-blur-sm border border-warm-light/20">
+                    <span id="days" class="block text-3xl md:text-6xl font-display font-bold text-white text-glow">00</span>
+                    <span class="text-[10px] text-gray-500 uppercase tracking-widest">Days</span>
+                </div>
+                <div class="bg-black/40 rounded p-2 md:p-4 backdrop-blur-sm border border-warm-light/20">
+                    <span id="hours" class="block text-3xl md:text-6xl font-display font-bold text-white text-glow">00</span>
+                    <span class="text-[10px] text-gray-500 uppercase tracking-widest">Hours</span>
+                </div>
+                <div class="bg-black/40 rounded p-2 md:p-4 backdrop-blur-sm border border-warm-light/20">
+                    <span id="minutes" class="block text-3xl md:text-6xl font-display font-bold text-white text-glow">00</span>
+                    <span class="text-[10px] text-gray-500 uppercase tracking-widest">Mins</span>
+                </div>
+                <div class="bg-black/40 rounded p-2 md:p-4 backdrop-blur-sm border border-warm-light/20">
+                    <span id="seconds" class="block text-3xl md:text-6xl font-display font-bold text-[#ffbd59] text-glow">00</span>
+                    <span class="text-[10px] text-gray-500 uppercase tracking-widest">Secs</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Game Modules -->
+    <section class="max-w-5xl mx-auto px-4 mb-24 space-y-12 relative z-10">
+        
+        <!-- Game 1: Voyage of the Lost Clues -->
+        <div class="glass-card rounded-none border-l-2 border-warm-light/50 p-1 relative hover:border-[#ffbd59] transition-colors duration-500">
+            <div class="bg-dark-900/80 p-6 md:p-10">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 border-b border-warm-light/20 pb-6">
+                    <div class="flex items-center gap-6">
+                        <div class="text-[#ffbd59] animate-float opacity-80 text-glow">
+                            <i class="fas fa-compass fa-3x filter blur-[1px]"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-serif font-bold text-2xl md:text-3xl text-gray-100 tracking-wider text-glow">Voyage of the Lost Clues</h3>
+                            <p class="text-[#ffbd59] text-xs uppercase tracking-[0.2em] mt-1">Uncover. Bid. Construct.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-6">
+                    <!-- Phase 1 -->
+                    <div class="group">
+                        <div class="text-white font-display text-xl md:text-2xl mb-2 flex items-center gap-3 text-glow">
+                            <span class="text-[#ffbd59] text-2xl md:text-3xl">01 //</span> THE HUNT
+                        </div>
+                        <p class="text-gray-200 text-lg md:text-xl font-medium pl-8 group-hover:text-white transition-colors drop-shadow-md">
+                            The clues are hidden in the shadows. Speed is your only ally. <span class="text-[#ffbd59]">Return first to claim your fortune.</span>
+                        </p>
+                    </div>
+                    <!-- Phase 2 -->
+                    <div class="group">
+                        <div class="text-white font-display text-xl md:text-2xl mb-2 flex items-center gap-3 text-glow">
+                            <span class="text-[#ffbd59] text-2xl md:text-3xl">02 //</span> THE AUCTION
+                        </div>
+                        <p class="text-gray-200 text-lg md:text-xl font-medium pl-8 group-hover:text-white transition-colors drop-shadow-md">
+                            A game of risk. Use your wealth to acquire power—batteries, wires, light. <span class="text-[#ffbd59]">Bid wisely, or face the dark.</span>
+                        </p>
+                    </div>
+                    <!-- Phase 3 -->
+                    <div class="group">
+                        <div class="text-white font-display text-xl md:text-2xl mb-2 flex items-center gap-3 text-glow">
+                            <span class="text-[#ffbd59] text-2xl md:text-3xl">03 //</span> THE BUILD
+                        </div>
+                        <p class="text-gray-200 text-lg md:text-xl font-medium pl-8 group-hover:text-white transition-colors drop-shadow-md">
+                            Forge the path. Create the circuit. The first to pierce the darkness with light <span class="text-[#ffbd59]">claims eternal glory.</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game 2: Pass on the Beat -->
+        <div class="glass-card rounded-none border-r-2 border-red-600/50 p-1 relative hover:border-red-400 transition-colors duration-500">
+            <div class="bg-dark-900/80 p-6 md:p-10 text-right md:text-left">
+                <div class="flex flex-col md:flex-row-reverse justify-between items-start md:items-center mb-8 border-b border-red-600/20 pb-6">
+                    <div class="flex items-center gap-6 md:flex-row-reverse w-full md:w-auto justify-end md:justify-start">
+                        <div class="text-red-500 animate-pulse-slow opacity-80">
+                            <i class="fas fa-wave-square fa-3x filter blur-[1px]"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-serif font-bold text-2xl md:text-3xl text-gray-100 tracking-wider text-glow" style="text-shadow: 0 0 10px rgba(239, 68, 68, 0.7);">Pass on the Beat</h3>
+                            <p class="text-red-400 text-xs uppercase tracking-[0.2em] mt-1">Rhythm. Mystery. Flow.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative pl-0 md:pl-10">
+                    <div class="absolute top-0 left-0 h-full w-[1px] bg-red-900/30 hidden md:block"></div>
+                    <p class="text-gray-200 font-light italic leading-relaxed text-lg md:text-xl drop-shadow-md">
+                        "A spark of mystery enters the room. The rhythm moves, the moment shifts, and <span class="text-red-400 font-semibold">no one knows what comes next.</span> Simple. Sharp. Unpredictable. Stay in the flow... and let it pass."
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Logistics -->
+    <section class="max-w-5xl mx-auto px-4 mb-32 relative z-10">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+            <div class="glass-card p-6 border-t-2 border-warm-light/60 hover:border-[#ffbd59] transition-all duration-300">
+                <p class="text-sm text-[#ffbd59] uppercase tracking-[0.3em] mb-2 font-serif" style="text-shadow: 0 0 8px rgba(255, 189, 89, 0.6);">Date</p>
+                <p class="text-3xl md:text-4xl font-display font-bold text-white text-glow">01 DEC 2025</p>
+            </div>
+            <div class="glass-card p-6 border-t-2 border-warm-light/60 hover:border-[#ffbd59] transition-all duration-300">
+                <p class="text-sm text-[#ffbd59] uppercase tracking-[0.3em] mb-2 font-serif" style="text-shadow: 0 0 8px rgba(255, 189, 89, 0.6);">Time</p>
+                <p class="text-3xl md:text-4xl font-display font-bold text-white text-glow">2:30 PM</p>
+            </div>
+            <div class="glass-card p-6 border-t-2 border-warm-light/60 hover:border-[#ffbd59] transition-all duration-300">
+                <p class="text-sm text-[#ffbd59] uppercase tracking-[0.3em] mb-2 font-serif" style="text-shadow: 0 0 8px rgba(255, 189, 89, 0.6);">Sector</p>
+                <p class="text-3xl md:text-4xl font-display font-bold text-white text-glow">ROOM 401</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <section class="fixed bottom-0 w-full bg-black/90 backdrop-blur-xl border-t border-warm-light/30 py-6 z-50">
+        <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="text-center md:text-left hidden md:block">
+                <p class="text-gray-500 font-serif text-[10px] uppercase tracking-[0.3em]">
+                    Status: <span class="text-[#ffbd59] animate-pulse">Critical</span>
+                </p>
+            </div>
+            
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSe-2hly8JMr_awrkjrGBWzkGoI0hdEP0dbv7cUd0WQDCC7wWw/viewform?usp=publish-editor" target="_blank" class="w-full md:w-auto text-center group inline-flex justify-center items-center gap-4 bg-transparent border border-warm-light/50 hover:bg-warm-light/20 text-[#ffbd59] font-display text-sm py-3 px-12 tracking-[0.2em] uppercase transition-all duration-300 shadow-[0_0_15px_rgba(255,189,89,0.2)] hover:shadow-[0_0_25px_rgba(255,189,89,0.4)]">
+                <span>Enter The Quest</span>
+                <i class="fas fa-long-arrow-alt-right group-hover:translate-x-2 transition-transform"></i>
+            </a>
+        </div>
+    </section>
+
+    <script>
+        const eventDate = new Date("Dec 1, 2025 14:30:00").getTime();
+
+        const countdownTimer = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = eventDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerHTML = days < 10 ? '0' + days : days;
+            document.getElementById("hours").innerHTML = hours < 10 ? '0' + hours : hours;
+            document.getElementById("minutes").innerHTML = minutes < 10 ? '0' + minutes : minutes;
+            document.getElementById("seconds").innerHTML = seconds < 10 ? '0' + seconds : seconds;
+
+            if (distance < 0) {
+                clearInterval(countdownTimer);
+                document.getElementById("countdown-container").innerHTML = "<h2 class='text-2xl text-red-600 font-display animate-pulse'>BREACH DETECTED</h2>";
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
